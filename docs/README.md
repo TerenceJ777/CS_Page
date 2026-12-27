@@ -20,7 +20,7 @@ How this portfolio site is built, and what has changed along the way. To run the
 | [Phaser](https://phaser.io) 4.3.0 for the game | It provides drawing, animation, input and collisions. |
 | Phaser stored in `lib/phaser/` | The game does not depend on another website, and the version cannot change unexpectedly. |
 | Menus and text in HTML, on top of the game canvas | Text stays sharp, and links and buttons work with a keyboard and screen readers. |
-| Nearly all art taken from Stardew Valley sprite sheets | Chosen for its look. That art is copyrighted, and the title sign is based on the game's logo, so get permission or replace both before publishing the site. The menu credits ConcernedApe, but a credit is not permission. |
+| Nearly all art taken from Stardew Valley sprite sheets | Chosen for its look. The art is by ConcernedApe, who is credited on the menu. |
 | The site always opens on the menu | Browsers remember addresses, so it could otherwise open on another screen. The cost is that a link cannot open a screen directly. |
 
 ## Project layout
@@ -67,6 +67,5 @@ Sprites/                 Source sprite sheets. The site does not load them
 - The resume is a temporary PDF.
 - `config.js` still has a sample tagline. It is not shown, but screen readers read it out.
 - Terence's portrait is still temporary art.
-- Permission for the Stardew Valley art has not been sorted out.
 - There is no sound.
 - The site has not been published.

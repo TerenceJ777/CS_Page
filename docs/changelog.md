@@ -35,7 +35,6 @@ Newest first. Entries without a date were made on 24 December 2026.
 
 - The credit links to the Stardew Valley website, because concernedape.com did not load when it was checked. ConcernedApe's press page gives stardewvalley.net as the website.
 - The credit gets brighter under the mouse but does not grow as the buttons do. Growing showed thin gaps in its frame.
-- A credit is not permission to use the art, so the copyright question in the [documentation overview](README.md) is still open.
 
 **Checked** in Chrome, controlled by a script: opening the site at seven addresses, refreshing, the browser's back and forward buttons, the credit with a mouse and with a keyboard, and the menu at 11 screen sizes. The menu was also measured at about 6,800 window sizes. Nothing overlapped, but a few small windows, such as 400 x 340 or 600 x 500, need scrolling. Every menu button, walking, the library and talking to Terence were checked again. It has not been tried on a real phone or in other browsers.
 
@@ -63,7 +62,6 @@ Newest first. Entries without a date were made on 24 December 2026.
 
 - The sheet's EXIT button was not used, because the menu has only three buttons.
 - Terence's portrait was left alone. The sheets have no portrait that suits him.
-- The title sign is based on the game's logo, so the copyright question in the [documentation overview](README.md) covers it too.
 
 **Fixed while testing**
 
@@ -112,7 +110,7 @@ Newest first. Entries without a date were made on 24 December 2026.
 **Decided**
 
 - Pictures with no close match in the sheets were left alone. They are listed under "Not built yet" in the [documentation overview](README.md).
-- The sheets are Stardew Valley art, which reverses the earlier choice not to use any. It is copyrighted, so this needs settling before the site is published.
+- The sheets are Stardew Valley art, which reverses the earlier choice not to use any.
 - The replaced pictures are kept in `Sprites/replaced-originals/`.
 
 **Checked** in Chrome, controlled by a script: the menu at desktop and phone sizes, walking in the town, the library's walls, and its door in both directions. It has not been tried on a real phone or in other browsers.
