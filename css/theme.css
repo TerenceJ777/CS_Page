@@ -1,0 +1,13 @@
+/* Colours and fonts. Change the look of the whole site from here. */
+:root {
+  --font-heading: "Pixelify Sans", ui-monospace, monospace;
+  --font-body: system-ui, sans-serif;
+
+  --ink: #4a2410;
+  --paper: #ffd789;
+  --wood: #e27a3e;
+  --wood-dark: #7a3f1a;
+  --sky: #9bccfc;
+  --grass: #4ba51d;
+  --focus: #ffffff;
+}
