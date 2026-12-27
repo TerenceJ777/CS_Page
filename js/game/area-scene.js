@@ -94,6 +94,7 @@ export class AreaScene extends Phaser.Scene {
   // centre. Stepping into the doorway takes the player inside.
   addBuilding(building) {
     this.addPicture(building);
+    if (building.roofHeight) this.addRoof(building);
     const { x, y, solid, doorWidth, leadsTo } = building;
     const top = y - solid.height;
     const sideWidth = (solid.width - doorWidth) / 2;
@@ -105,11 +106,20 @@ export class AreaScene extends Phaser.Scene {
   // Things lower on the screen are drawn in front. Sorting by the top of the
   // solid part keeps the player visible while standing in a doorway.
   addPicture({ image, x, y, width, height, solid }) {
-    this.add
+    return this.add
       .image(x, y, image)
       .setOrigin(0.5, 1)
       .setDisplaySize(width, height)
       .setDepth(solid ? y - solid.height + 1 : 0);
+  }
+
+  // The roof is wider than the walls. Drawing it a second time, in front of
+  // everyone who is not below the building, hides a player who walks beside or
+  // behind the house. The doorway is lower than the roof, so it stays visible.
+  addRoof(building) {
+    const { y, height, roofHeight } = building;
+    const roof = this.addPicture(building).setDepth(y);
+    roof.setCrop(0, 0, roof.width, roof.height * (roofHeight / height));
   }
 
   addSolid(box) {

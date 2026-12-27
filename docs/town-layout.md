@@ -1,6 +1,6 @@
 # Town layout
 
-How to rearrange the town, add to it, and make it bigger. The town is described in [`js/game/areas/town.js`](../js/game/areas/town.js). Refresh the page after each change.
+How to rearrange the town, add to it, and make it bigger. The town is described in [`js/game/areas/town.js`](../js/game/areas/town.js). Do a hard refresh (`Cmd+Shift+R` on Mac, `Ctrl+Shift+R` on Windows and Linux) after each change.
 
 ## How positions work
 
@@ -79,13 +79,16 @@ This example adds a workshop. It uses the library's pictures, so you can try it 
      y: 245,
      width: 112,
      height: 152,
-     solid: { width: 104, height: 100 },
+     roofHeight: 110,
+     solid: { width: 112, height: 100 },
      doorWidth: 20,
      leadsTo: "workshop",
    },
    ```
 
 4. When your own pictures are ready, add them to `gameImages` in `config.js`. Then change `image` in `town.js` and `background` in `workshop.js` to their names.
+
+`roofHeight` is how much of the picture is roof, measured down from the top. The player is hidden while behind that part. Leave it out for a building with no roof that sticks out.
 
 The doorway must be at the bottom centre of the building's picture. `leadsTo` must match the name used in `areas`.
 

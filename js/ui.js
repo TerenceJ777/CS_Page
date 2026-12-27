@@ -9,16 +9,25 @@ export function element(tag, className, text) {
   return node;
 }
 
-export function screenButton({ screen, ...button }) {
-  return linkButton({ ...button, href: `#${screen}` });
+// A picture button that goes to another screen.
+export function screenButton({ screen, ...look }) {
+  const link = element("a", "button");
+  link.href = `#${screen}`;
+  return addLook(link, look);
 }
 
-export function linkButton({ label, href, image, showLabel = true }) {
-  const link = element("a", "button");
-  link.href = href;
-  link.append(element("span", showLabel ? "" : "visually-hidden", label));
-  if (image) link.style.backgroundImage = cssUrl(image);
-  return link;
+// The same kind of button, for something that opens on top of this screen.
+export function actionButton({ onClick, ...look }) {
+  const button = element("button", "button");
+  button.type = "button";
+  button.addEventListener("click", onClick);
+  return addLook(button, look);
+}
+
+function addLook(button, { label, image, showLabel = true }) {
+  button.append(element("span", showLabel ? "" : "visually-hidden", label));
+  if (image) button.style.backgroundImage = cssUrl(image);
+  return button;
 }
 
 export function dialogueBox(heading, text) {

@@ -5,7 +5,7 @@ This page explains how the game works. For steps to change it, see [Town layout]
 ## From Play to the town
 
 1. Pressing Play opens the game screen, [`js/screens/game.js`](../js/screens/game.js). It adds the canvas holder, Menu button, area name, movement hint and the prompt for talking to someone.
-2. The screen then loads [`js/game/start.js`](../js/game/start.js), which brings in Phaser. Phaser is about 1.5 MB, so visitors who only read the menu or portfolio never download it.
+2. The screen then loads [`js/game/start.js`](../js/game/start.js), which brings in Phaser. Phaser is about 1.5 MB, so visitors who only read the skills or resume never download it.
 3. `LoadingScene` loads every game picture once and creates the walk animations.
 4. `AreaScene` starts with the first area, the town.
 
@@ -41,14 +41,15 @@ A building needs one entry in `buildings`. The scene works out the rest:
 ```
  ┌───────────────────┐
  │      picture      │
- │  ┌─────┬──┬─────┐ │
- │  │solid│  │solid│ │   The gap in the middle is the doorway,
- │  │     │  │     │ │   as wide as doorWidth.
- └──┴─────┴──┴─────┴─┘
+ ├───────┬──┬────────┤
+ │ solid │  │ solid  │   The gap in the middle is the doorway,
+ │       │  │        │   as wide as doorWidth.
+ └───────┴──┴────────┘
 ```
 
 - There is a solid block on each side of the doorway.
 - The door trigger fills the gap, starting 8 pixels up from the bottom. The character has to step into the doorway, so walking past does not trigger it.
+- The top `roofHeight` pixels of the picture are the roof, which hides a player behind it.
 - When the player comes back out, they appear just below the door they went in by.
 
 Touching a door or exit stops the player, fades the screen out, and restarts `AreaScene` with the new area.
@@ -74,6 +75,8 @@ Terence stands behind the desk. The desk is lower on the screen, so it is drawn 
 Things lower on the screen are drawn in front of things higher up. The character is sorted by the position of their feet, and solid things by the top edge of their solid part.
 
 Sorting by that top edge matters in doorways. If a building were sorted by its bottom edge, a character standing in the doorway would disappear behind it.
+
+A roof is the exception, because it is wider and higher than the walls. The scene draws the top part of the building a second time, sorted by the building's bottom edge. The roof then covers anyone beside or behind the house, while the doorway, which is lower, stays clear. `roofHeight` sets how far down that part reaches. It should end below the lowest edge of the roof, and above the head of someone standing in the doorway. The player is 32 pixels tall.
 
 ## Camera
 

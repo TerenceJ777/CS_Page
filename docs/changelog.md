@@ -2,6 +2,40 @@
 
 Newest first. Entries without a date were made on 24 December 2026.
 
+## Skills and Resume pop-ups, and hiding behind the roof (27 December 2026)
+
+**Added**
+
+- A Skills pop-up, modelled on the Skills tab in Stardew Valley. It has a framed portrait, a row for each programming language with an icon and a level from 0 to 10, and lists of frameworks and tools. The content is set by `skills` in `config.js`.
+- `js/popup.js`, which slides any pop-up to the centre of the screen and darkens the menu behind it. The X button and `Esc` slide it back down.
+- New pictures in `assets/images/popup/` and `assets/images/skills/`:
+  - The frame and the Open PDF button are from the Menu Elements sheet in `Sprites/`.
+  - The letter paper is from the Mail sheet, made taller to fit a page.
+  - The level bars, level numbers, language icons and the landscape in the portrait were drawn to match.
+
+**Changed**
+
+- The Portfolio button is now Skills, and opens the pop-up instead of another page.
+- The Resume pop-up has the same frame. It shows the resume as a picture on letter paper, instead of using the browser's PDF viewer. An Open PDF button opens the real file.
+- The resume is now `Terence_Jiang___CS_Resume.pdf`, with a picture of it beside it. Both are set by `resume` in `config.js`.
+- In the town, the library's roof hides the player when they walk behind or beside the house. Before, they were drawn on top of the edges of the roof. Buildings have a new setting for this, `roofHeight`.
+- The solid part of the library is as wide as its picture, so that the player's arm no longer overlaps the wall.
+
+**Removed**
+
+- The Portfolio placeholder page, the Back sign it used, and `js/pdf-viewer.js`. The old button pictures are in `Sprites/replaced-originals/`.
+
+**Decided**
+
+- The resume fills the width of the pop-up and scrolls, because the text would be too small to read if a whole page had to fit on the screen.
+- C and C++ share a row, and so do HTML and CSS, as this keeps the pop-up short enough for a laptop screen.
+
+**Found while testing**
+
+- Chrome can stop drawing once the pop-up is off the screen. The signal that the slide had finished then came late, and the menu stayed blocked. A timer now closes the pop-up instead.
+
+**Checked** in Chrome, controlled by a script: opening and closing both pop-ups with a mouse, the keyboard, double clicks and reduced motion, and their layout at 910 window sizes each. The player was photographed at 210 spots around the library. The menu, start-up, credit, walking, doors and talking to Terence were checked again. It has not been tried on a real phone or in other browsers.
+
 ## Trees and cottage on the grass (26 December 2026)
 
 **Changed**

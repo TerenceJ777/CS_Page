@@ -1,7 +1,8 @@
 // Positions and sizes are in game pixels. For buildings and objects, x is the
 // centre and y is the bottom edge. "solid" is the part the player bumps into,
 // measured up from the bottom edge. "image" is a name from gameImages in
-// js/config.js.
+// js/config.js. "roofHeight" is how much of a building's picture is roof,
+// measured down from the top. The player is hidden while behind that part.
 
 const tree = (x, y) => ({
   image: "tree", x, y, width: 48, height: 96, solid: { width: 12, height: 8 },
@@ -23,7 +24,8 @@ export const town = {
       y: 184,
       width: 112,
       height: 152,
-      solid: { width: 104, height: 100 },
+      roofHeight: 110,
+      solid: { width: 112, height: 100 },
       doorWidth: 20,
       leadsTo: "library",
     },

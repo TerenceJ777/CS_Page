@@ -28,7 +28,8 @@ After changing a file, press `Cmd+Shift+R` on Mac, or `Ctrl+Shift+R` on Windows 
 | Leave a building | Walk onto the doormat |
 | Talk to someone | Walk up to them, then press `E` or tap the prompt |
 | Choose what to say | Click or tap an option, or use the arrow keys and `Enter` |
-| Close a conversation or the resume | `Esc`, or the goodbye option or close button |
+| Close the skills or the resume | The X button or `Esc` |
+| Close a conversation | The goodbye option or `Esc` |
 | Return to the menu | `Esc` (when nothing is open) or the Menu button |
 
 ## Troubleshooting

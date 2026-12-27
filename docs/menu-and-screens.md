@@ -16,16 +16,15 @@ A screen is a function that receives the `#app` element and adds its content to 
 const screens = {
   menu: menuScreen,
   game: gameScreen,
-  portfolio: portfolioScreen,
 };
 ```
 
-[`js/router.js`](../js/router.js) picks a screen from the part of the address after `#`. For example, `#portfolio` shows the portfolio. An unknown or missing name shows the menu. Using the address makes the browser's back button work.
+[`js/router.js`](../js/router.js) picks a screen from the part of the address after `#`. For example, `#game` shows the playable part. An unknown or missing name shows the menu. Using the address makes the browser's back button work.
 
 The site always opens on the menu. When the page loads, the router removes any screen name from the address before showing the first screen. Browsers remember addresses, so without this the site could open on whichever screen was visited last. It also means that:
 
 - refreshing the page returns to the menu
-- a link that ends in `#portfolio` opens the menu, not the portfolio
+- a link that ends in `#game` opens the menu, not the game
 
 On each change, the router:
 
@@ -47,17 +46,29 @@ Focus goes to the first element that matches `[data-autofocus]`, a link or a but
 - **Buttons:** one for each entry in `config.menuButtons`. Each has its own picture with the word drawn on it, and its label is kept for screen readers. A button without a picture shows its label on the blank `button.png`.
 - **Credit:** ConcernedApe's logo and a line saying who made the art, in the bottom right corner. All of it is one link, which opens in a new tab. The words and the address come from `config.credit`.
 
-Most buttons are links to addresses such as `#game`, so they need no click-handling code. A button with a `pdf` setting opens the PDF pop-up instead.
+A button with a `screen` setting is a link to an address such as `#game`. A button with a `popup` setting opens a pop-up on top of the menu, and the address stays the same. `menu.js` lists the pop-ups by name.
 
-## Resume pop-up
+## Pop-ups
 
-[`js/pdf-viewer.js`](../js/pdf-viewer.js) shows a PDF in a box that slides up from the bottom of the screen. The close button in the top right corner, or `Esc`, slides it back down.
+[`js/popup.js`](../js/popup.js) slides a framed window up to the centre of the screen and darkens the page behind it. The X button, or `Esc`, slides it back down. It works the same way for every pop-up:
 
-- The box is the browser's `<dialog>` element, which blocks the page behind it and keeps keyboard focus inside. The PDF itself is displayed by the browser's own PDF viewer.
-- The PDF is only downloaded when the box is opened.
-- Some phone browsers cannot show a PDF inside a page. They get a short message, and every visitor has an "Open in new tab" link.
+- The window is inside the browser's `<dialog>` element, which blocks the page behind it and keeps keyboard focus inside. The dialog fills the whole screen, and its background is the dark shade.
+- Closing plays the same movement backwards, so it also works while the window is still sliding up. A timer then removes the window. The browser's own "finished" signal is not used, because it can come late once the window is off the screen.
+- After closing, keyboard focus returns to the button that opened it.
 - The slide is skipped for visitors who ask their device for reduced motion.
-- After clicking inside the PDF, `Esc` goes to the PDF viewer rather than the page, so the close button is needed.
+- A window that does not fit on the screen scrolls inside its frame.
+
+### Skills
+
+[`js/popups/skills.js`](../js/popups/skills.js) copies the layout of the Skills tab in the game. Everything in it comes from `config.skills`: the person, the languages with their levels, and the lists along the bottom.
+
+Each bar is two pictures on top of each other. `level-empty.png` always shows in full, and `level-full.png` is cut off after the right number of blocks. Every fifth block is wider, as in the game. The numbers come from one picture that holds 0 to 10 in a row. Screen readers read out "level 8 of 10" instead.
+
+### Resume
+
+[`js/popups/resume.js`](../js/popups/resume.js) shows the pictures listed in `config.resume.pages` on sheets of letter paper. The white of the page is blended with the paper, so only the writing shows. The pictures are downloaded when the pop-up is opened.
+
+A picture has no working links, and its text cannot be selected or read out. The Open PDF button opens the real file in a new tab for that. On a phone the text is small, so visitors can zoom in or open the PDF.
 
 ## Images
 
@@ -68,7 +79,7 @@ Image paths live in [`js/config.js`](../js/config.js), and there are two groups:
 
 If an image in `images` cannot be loaded, the browser console shows a warning with its name and path.
 
-`pixelArt: true` keeps enlarged images sharp instead of smoothing them. It applies to both the menu and the game. The logo in the credit is always smoothed, because it is not pixel art.
+`pixelArt: true` keeps enlarged images sharp instead of smoothing them. It applies to both the menu and the game. The logo in the credit and the picture of the resume are always smoothed, because they are not pixel art.
 
 The browser tab icon is the exception: its path is in `index.html`.
 
@@ -85,7 +96,9 @@ On most computer screens, the sign and menu buttons are shown at twice the size 
 
 The credit sits beside the buttons on screens at least 1420 pixels wide, and under them on smaller ones. With four or more buttons it is always under them, because the row would reach into the corner. Its frame is the dialogue box picture, `dialogue-box.png`.
 
-The small Back and Menu signs have their own sizes in `style.css`, because they are a different shape from the menu buttons.
+The small Menu sign in the game has its own size in `style.css`, because it is a different shape from the menu buttons.
+
+In the pop-ups, every size is a multiple of `--px`, the size of one pixel of the art. It is 2, 3 or 4 screen pixels, depending on the window, and slightly less than 2 on very narrow phones. On an upright phone, the names in the Skills pop-up go above the bars.
 
 ## Shared parts
 
@@ -95,5 +108,5 @@ The small Back and Menu signs have their own sizes in `style.css`, because they 
 | --- | --- |
 | `element(tag, className, text)` | Any HTML element |
 | `screenButton({ label, screen, image, showLabel })` | A wooden button that opens a screen |
-| `linkButton({ label, href, image, showLabel })` | The same button, for any other address |
+| `actionButton({ label, onClick, image, showLabel })` | The same button, for something that opens on the same screen |
 | `dialogueBox(heading, text)` | A framed message box with a heading and a paragraph |

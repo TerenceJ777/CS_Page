@@ -10,4 +10,10 @@
   --sky: #9bccfc;
   --grass: #4ba51d;
   --focus: #ffffff;
+
+  /* Pop-ups: a light parchment that gets darker towards the bottom */
+  --parchment: #ffcb7b;
+  --parchment-dark: #eba867;
+  --parchment-light: #ffe3a0;
+  --groove: #c47a48;
 }

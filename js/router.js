@@ -29,7 +29,7 @@ export function startRouter(root, screens, defaultScreen) {
     }
   });
 
-  // Browsers remember addresses such as "#portfolio". Remove that part when the
+  // Browsers remember addresses such as "#game". Remove that part when the
   // page loads, so that the site always starts on the default screen.
   history.replaceState(null, "", location.pathname + location.search);
   show();
